@@ -27,6 +27,19 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      # Turbo's local cache, shared across runs. Without it every CI run re-executes every task of
+      # every package even when nothing changed. `actions/cache` needs no account; Vercel Remote Cache
+      # (free, shared across machines and CI) is the bigger win — `npx turbo login && npx turbo link`.
+      - name: Cache Turbo
+        uses: actions/cache@v4
+        with:
+          path: |
+            .turbo
+            node_modules/.cache/turbo
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-
+
       - name: Lint
         run: pnpm lint
 
