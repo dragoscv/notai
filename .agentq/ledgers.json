@@ -1,0 +1,21 @@
+{
+  "$schema": "https://codwen.com/schemas/ledger.schema.json",
+  "version": 1,
+  "ledgers": [
+    {
+      "id": "notai",
+      "kind": "tracker",
+      "path": "docs/NOTAI.ledger.jsonl",
+      "views": [
+        {
+          "format": "csv",
+          "path": "docs/NOTAI.csv"
+        },
+        {
+          "format": "md",
+          "path": "docs/NOTAI.md"
+        }
+      ]
+    }
+  ]
+}
