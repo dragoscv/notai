@@ -15,7 +15,9 @@ concurrency:
 
 jobs:
   axe:
-    runs-on: ubuntu-latest
+    # Playwright 1.59.1 does not support ubuntu26.04 (what ubuntu-latest now
+    # resolves to); pin the runner it does support.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       AUTH_SECRET: ci-only-not-a-real-secret-${{ github.sha }}
