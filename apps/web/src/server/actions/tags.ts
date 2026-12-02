@@ -321,9 +321,6 @@ export async function listNotesByTagPath(name: string) {
   };
 }
 
-/** Backwards-compatible alias used by older callers. */
-export const listNotesByTagName = listNotesByTagPath;
-
 /**
  * Returns the immediate child segments under a tag path. For example,
  * given `work` it returns `[{segment: 'clients', count: 5}, ...]` for
