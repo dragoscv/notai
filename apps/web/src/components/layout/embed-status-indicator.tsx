@@ -45,6 +45,7 @@ export function EmbedStatusIndicator() {
       <TooltipTrigger asChild>
         <span
           className="text-muted-foreground bg-muted/40 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px]"
+          role="img"
           aria-label={
             pending === 1 ? t('indexingLabelOne') : t('indexingLabelOther', { count: pending })
           }
