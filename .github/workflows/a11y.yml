@@ -23,7 +23,7 @@ jobs:
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/notai
     services:
       postgres:
-        image: postgres:17
+        image: pgvector/pgvector:pg17
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: notai
