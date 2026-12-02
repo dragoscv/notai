@@ -21,7 +21,7 @@ jobs:
     runs-on: windows-2025
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.repository == 'dragoscv/notai') }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Check Store credentials
         id: check
@@ -36,7 +36,7 @@ jobs:
 
       - name: Configure Microsoft Store CLI
         if: steps.check.outputs.configured == 'true'
-        uses: microsoft/microsoft-store-apppublisher@v1.1
+        uses: microsoft/microsoft-store-apppublisher@v1.4
 
       - name: Reconfigure store credentials
         if: steps.check.outputs.configured == 'true'
