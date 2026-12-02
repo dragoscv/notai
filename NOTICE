@@ -1,0 +1,54 @@
+# Third-party notices
+
+Notai itself is MIT-licensed (see `LICENSE`). This file records the third-party
+components the build depends on and the licence each one carries. It is a snapshot
+of the lockfile, **generated** from `pnpm licenses list --json`, so regenerate it
+when dependencies move:
+
+```bash
+pnpm licenses list --json   # then re-render the table below
+```
+
+Snapshot: 1329 packages across 27 licence groups (1575 name@version entries).
+
+| licence | entries |
+| --- | --- |
+| `MIT` | 1164 |
+| `Apache-2.0` | 167 |
+| `ISC` | 121 |
+| `BSD-3-Clause` | 33 |
+| `BSD-2-Clause` | 31 |
+| `BlueOak-1.0.0` | 11 |
+| `(MIT OR CC0-1.0)` | 6 |
+| `MPL-2.0` | 6 |
+| `MIT OR Apache-2.0` | 5 |
+| `CC0-1.0` | 4 |
+| `Unlicense` | 4 |
+| `0BSD` | 3 |
+| `Apache-2.0 OR MIT` | 3 |
+| `CC-BY-4.0` | 3 |
+| `Unknown` | 2 |
+| `(BSD-2-Clause OR MIT OR Apache-2.0)` | 1 |
+| `(BSD-3-Clause OR GPL-2.0)` | 1 |
+| `(MIT AND Zlib)` | 1 |
+| `(MIT OR Apache-2.0)` | 1 |
+| `(MIT OR WTFPL)` | 1 |
+| `(MPL-2.0 OR Apache-2.0)` | 1 |
+| `(WTFPL OR MIT)` | 1 |
+| `Apache-2.0 AND LGPL-3.0-or-later` | 1 |
+| `Apache-2.0 AND MIT` | 1 |
+| `BSD` | 1 |
+| `CC-BY-3.0` | 1 |
+| `Python-2.0` | 1 |
+
+## Notes
+
+- No dependency forbids redistribution. The single `Apache-2.0 AND
+  LGPL-3.0-or-later` entry and the `MPL-2.0` set sit in the **Review** bucket of
+  `docs/legal/license-policy.md` — they are dynamically linked and unmodified, so
+  no source-publishing obligation is triggered, but a new *direct* dependency
+  under either must be reviewed before it is added.
+- `Unknown` entries carry no licence field in their published `package.json`;
+  they are listed rather than omitted so the gap stays visible.
+- Copyright (c) 2026 Dragos / notai. The text of each licence is available from
+  the package's own distribution on the npm registry.

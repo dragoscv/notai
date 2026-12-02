@@ -16,9 +16,9 @@ export function E2eAuditPanel() {
     recovery_unlock: t('eventRecoveryUnlock'),
   };
 
-  function formatRelative(iso: string): string {
+  function formatRelative(iso: string, reference: number): string {
     const then = new Date(iso).getTime();
-    const diff = Date.now() - then;
+    const diff = reference - then;
     if (diff < 60_000) return t('relJustNow');
     if (diff < 3_600_000) return t('relMinutes', { n: Math.floor(diff / 60_000) });
     if (diff < 86_400_000) return t('relHours', { n: Math.floor(diff / 3_600_000) });
@@ -28,11 +28,15 @@ export function E2eAuditPanel() {
 
   const [rows, setRows] = React.useState<E2eAuditRow[]>([]);
   const [loading, setLoading] = React.useState(true);
+  // Wall-clock captured when the rows load, kept out of render so the
+  // component stays pure (react-hooks/purity).
+  const [now, setNow] = React.useState(0);
 
   const refresh = React.useCallback(async () => {
     setLoading(true);
     try {
       setRows(await listMyE2eAudit());
+      setNow(Date.now());
     } finally {
       setLoading(false);
     }
@@ -78,7 +82,7 @@ export function E2eAuditPanel() {
                 ) : null}
               </span>
               <span className="text-muted-foreground tabular-nums">
-                {formatRelative(r.createdAt)}
+                {formatRelative(r.createdAt, now)}
               </span>
             </li>
           ))}

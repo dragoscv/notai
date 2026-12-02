@@ -10,6 +10,36 @@
       "by": "Dragos Catalin Vladulescu",
       "at": "2026-11-29",
       "note": "pre-commit < 5 s (staged only), pre-push < 45 s (affected), CI PR < 3 min (warm), CI main < 10 min (cold allowed); see docs/performance.md"
+    },
+    "config.env-docs": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "Every variable the code reads is listed by name in .env.example (with a short comment per block), and docs/environment-setup.md is the single source of truth for each optional integration - where to get the credentials, where to paste them, how to test. The validator is packages/lib/src/env.ts (createEnv from @t3-oss/env-nextjs)."
+    },
+    "product.model-reviewed": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "codwen.platform.json reviewed against the repository on 2026-11-30. A collaborative notes product: Next.js 16 web app (apps/web, filesystem app-router), Tauri 2 desktop app (apps/desktop), React Native/Expo mobile app (apps/mobile), browser extension (apps/extension) and a Hocuspocus realtime server (apps/realtime-server). Public routes taken from apps/web/src/app; auth providers from apps/web/src/auth.ts (Google) plus the WebAuthn routes in apps/web/src/app/api/auth/webauthn; roles from the workspaceRole enum in packages/db/src/schema/workspaces.ts (owner/admin/editor/viewer); domains notai.ro (apps/web/src/lib/legal-info.ts) and notai.app (docs/deployment.md, docs/oauth-mcp.md); stores the Microsoft Store, Google Play, the Apple App Store and npm (@notai/sdk)."
+    },
+    "test.coverage": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "Coverage tooling is deliberately not configured. The suite is a set of pure-function unit tests under apps/web/src/lib (note-password, rate-limit, tasks, webhook-signature, openapi-spec) plus one Playwright axe accessibility spec (apps/web/e2e/a11y.spec.ts); apps/web/vitest.config.ts excludes src/server/** because the server actions need a database. A line-coverage threshold over the currently testable helpers would measure the trivia, not the product's risk, so coverage is not gated on. CI runs `pnpm test` (Vitest) and the a11y workflow on every push."
+    },
+    "legal.open-source-posture": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "Open source under MIT. LICENSE at the repository root (MIT License, Copyright (c) 2026 notai); the GitHub repository github.com/dragoscv/notai is public and GitHub reports the detected licence as MIT; README.md carries 'MIT - (c) 2026 Dragos'; packages/sdk/package.json declares \"license\": \"MIT\" and is published to npm as @notai/sdk. Contributions are accepted under the MIT terms (CONTRIBUTING.md). Nothing is dual-licensed or source-available-only."
+    },
+    "legal.cookie-consent": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "Consent is implemented. apps/web/src/app/layout.tsx wraps the app in ConsentProvider (@notai/ui/components/consent-provider) and renders CookieConsentLocalized + ConsentAwareAnalytics. Analytics (PostHog) init is gated behind the notai_consent cookie/localStorage in apps/web/src/lib/posthog-client.ts: no analytics script is initialised until the user grants analytics consent, and the module re-listens for the notai:consent-changed event on withdrawal or change. A /cookies page documents the categories. Auth.js sets only the essential session cookie (httpOnly, __Secure-authjs.session-token), which is strictly necessary and needs no consent."
+    },
+    "release.surfaces": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "The version is named in the root package.json (notai 0.1.0) and in every workspace manifest, versioned independently: apps/web 0.2.0, apps/desktop 0.1.23, apps/realtime-server 0.2.0, packages/sdk 0.1.0, etc. CHANGELOG.md records each change (Keep a Changelog) and its top table lists what triggers a release per app. Release automation: .github/workflows/release-desktop.yml (tag desktop-v*), release-mobile-android.yml, release-mobile-ios.yml, release-realtime.yml, release-sdk.yml (publishes @notai/sdk to npm on tag sdk-v*) and release-store-metadata.yml. @notai/web auto-deploys to Vercel on push to main; the store listings are maintained under apps/*/store/."
     }
   },
   "reporters": {

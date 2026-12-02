@@ -1,76 +1,121 @@
 {
   "$schema": "https://standard.codwen.com/schema/codwen.platform.json",
-  "$comment": "The product surface as structured facts. Delete the sections this project does not have - every field is optional and each facet reports only what it is missing. Run `codwen explain product.model` for the shape.",
+  "$comment": "The product surface as structured facts, derived from the repository on 2026-11-30: routes from apps/web/src/app, auth from apps/web/src/auth.ts, workspace roles from packages/db/src/schema/workspaces.ts, domains from apps/web/src/lib/legal-info.ts and docs/. Every field is optional and each facet reports only what it is missing. Run `codwen explain product.model` for the shape.",
   "surface": {
-    "public": ["/", "/pricing", "/docs", "/login"],
-    "private": ["/app/*", "/settings/*"],
-    "individual": ["/app/profile", "/app/sessions"],
-    "shared": ["/app/workspace/*"],
-    "classification": ["public", "internal", "personal"]
+    "public": [
+      "/",
+      "/features",
+      "/pricing",
+      "/roadmap",
+      "/changelog",
+      "/faq",
+      "/docs",
+      "/developers/api",
+      "/status",
+      "/about",
+      "/contact",
+      "/support",
+      "/signin",
+      "/terms",
+      "/privacy-policy",
+      "/cookies",
+      "/aup",
+      "/refund",
+      "/accessibility"
+    ],
+    "private": ["/app/*", "/settings/*", "/admin/*"],
+    "individual": ["/app/n/*", "/app/today", "/app/review", "/app/trash", "/settings/*"],
+    "shared": ["/app/workspaces/*", "/share/*", "/workspace/accept/*", "/p/*"],
+    "classification": ["public", "internal", "personal", "shared"]
   },
   "identity": {
-    "methods": ["passkey", "password", "oidc"],
-    "providers": ["google", "github"],
-    "mfa": ["totp", "recovery-codes"],
-    "session": "httpOnly-cookie",
-    "recovery": "verified-email",
+    "methods": ["google", "passkey"],
+    "providers": ["google"],
+    "mfa": ["totp"],
+    "session": "database session, httpOnly __Secure-authjs.session-token cookie, 7-day",
+    "recovery": null,
     "issuer": null
   },
   "roles": [
     {
       "key": "owner",
-      "label": "Owner",
-      "screens": ["*"],
+      "label": "Workspace owner",
+      "screens": ["/app/*", "/settings/*"],
       "permissions": ["*"],
-      "enforcedBy": "server"
+      "enforcedBy": "server (workspace_members.role)"
     },
     {
-      "key": "member",
-      "label": "Member",
+      "key": "admin",
+      "label": "Workspace admin",
+      "screens": ["/app/*"],
+      "permissions": ["read", "write", "invite", "manage-members"],
+      "enforcedBy": "server (workspace_members.role)"
+    },
+    {
+      "key": "editor",
+      "label": "Workspace editor",
       "screens": ["/app/*"],
       "permissions": ["read", "write"],
-      "enforcedBy": "server"
+      "enforcedBy": "server (workspace_members.role)"
     },
     {
       "key": "viewer",
-      "label": "Viewer",
+      "label": "Workspace viewer",
       "screens": ["/app/*"],
       "permissions": ["read"],
-      "enforcedBy": "server"
+      "enforcedBy": "server (workspace_members.role)"
     }
   ],
   "tenancy": {
     "model": "shared-schema",
-    "isolateBy": "organization_id",
-    "enforcedBy": ["app-query-helper"],
+    "isolateBy": "user_id (personal notes) and workspace_id (shared folders)",
+    "enforcedBy": ["drizzle query helpers in apps/web/src/server", "workspace membership checks"],
     "leakTest": null
   },
   "domains": [
     {
-      "host": "app.example.com",
-      "purpose": "console",
+      "host": "notai.ro",
+      "purpose": "app + marketing + legal (support/privacy/dpo mailboxes)",
       "env": "prod",
       "canonical": true
     },
     {
-      "host": "api.example.com",
-      "purpose": "api",
+      "host": "notai.app",
+      "purpose": "alternate host named in docs/deployment.md and docs/oauth-mcp.md (WEB_PUBLIC_URL, OAuth issuer examples); homepage of @notai/sdk",
       "env": "prod",
-      "canonical": true
-    },
-    {
-      "host": "example.com",
-      "purpose": "marketing",
-      "env": "prod",
-      "canonical": true,
-      "redirectFrom": ["www.example.com"]
+      "canonical": false
     }
   ],
-  "stores": [],
+  "stores": [
+    {
+      "name": "Microsoft Store",
+      "platform": "windows",
+      "app": "@notai/desktop",
+      "metadata": "apps/desktop/store/microsoft"
+    },
+    {
+      "name": "Google Play",
+      "platform": "android",
+      "app": "@notai/mobile",
+      "metadata": "apps/mobile/store/play"
+    },
+    {
+      "name": "Apple App Store",
+      "platform": "ios",
+      "app": "@notai/mobile",
+      "metadata": "apps/mobile/store/appstore"
+    },
+    {
+      "name": "npm",
+      "platform": "node",
+      "package": "@notai/sdk",
+      "workflow": ".github/workflows/release-sdk.yml"
+    }
+  ],
   "routes": {
     "manifest": null,
-    "convention": "filesystem app-router",
-    "protectedGlob": ["/app/**"],
+    "convention": "filesystem app-router (apps/web/src/app)",
+    "protectedGlob": ["/app/**", "/settings/**", "/admin/**"],
     "deepLinks": []
   }
 }

@@ -216,6 +216,9 @@ catalogs:
     typescript-eslint:
       specifier: ^8.19.1
       version: 8.59.0
+    vitest:
+      specifier: ^2.1.8
+      version: 2.1.9
     y-indexeddb:
       specifier: ^9.0.12
       version: 9.0.12
@@ -257,6 +260,9 @@ importers:
       typescript:
         specifier: ^5.9.2
         version: 5.9.3
+      vitest:
+        specifier: 'catalog:'
+        version: 2.1.9(@types/node@22.19.17)(lightningcss@1.32.0)(sass@1.51.0)(terser@5.47.1)
       yjs:
         specifier: 'catalog:'
         version: 13.6.30

@@ -2,6 +2,7 @@
   "name": "notai",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Notai — a collaborative, S Pen-friendly notes app with realtime sync and desktop sticky notes",
   "packageManager": "pnpm@10.13.1",
   "engines": {
@@ -42,7 +43,8 @@
     "prettier-plugin-tailwindcss": "^0.6.9",
     "rimraf": "^6.0.1",
     "turbo": "^2.3.3",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
+    "vitest": "catalog:"
   },
   "lint-staged": {
     "*.{ts,tsx}": [

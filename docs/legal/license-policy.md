@@ -2,9 +2,12 @@
 
 ## This project
 
-- **Posture:** <open source | proprietary | source-available>
-- **The project's license:** <SPDX id, e.g. MIT, Apache-2.0, UNLICENSED>
-- **Where the source lives / who may use it:** <one sentence>
+- **Posture:** open source
+- **The project's license:** MIT (see `LICENSE`)
+- **Where the source lives / who may use it:** the source is public at
+  <https://github.com/dragoscv/notai>; anyone may use, modify and redistribute it
+  under the MIT terms, and the `@notai/sdk` package is published to npm under the
+  same licence. See `CONTRIBUTING.md` for how contributions are accepted.
 
 ## Dependency licenses
 

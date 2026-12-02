@@ -9,6 +9,9 @@ export async function ContinueCard() {
   const t = await getTranslations('dashboard.continue');
 
   function timeAgo(d: Date) {
+    // Server component: rendered once per request, so reading the clock during
+    // render is stable and cannot cause a hydration mismatch.
+    // eslint-disable-next-line react-hooks/purity
     const diff = Date.now() - d.getTime();
     const m = Math.round(diff / 60_000);
     if (m < 1) return t('justNow');

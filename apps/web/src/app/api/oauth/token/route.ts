@@ -122,7 +122,7 @@ async function handleAuthCode(form: FormData, clientId: string, isPublic: boolea
     const meta = (codeRow.metadata ?? {}) as { nonce?: string };
     const wantsProfile = scopes.includes('profile');
     const wantsEmail = scopes.includes('email');
-    let claimsExtra: { email?: string; name?: string; picture?: string; email_verified?: boolean } =
+    const claimsExtra: { email?: string; name?: string; picture?: string; email_verified?: boolean } =
       {};
     if (wantsProfile || wantsEmail) {
       const [u] = await db

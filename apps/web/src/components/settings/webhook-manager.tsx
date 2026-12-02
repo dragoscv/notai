@@ -23,9 +23,9 @@ import {
   listWebhookDeliveries,
   redeliverWebhook,
   rotateWebhookSecret,
-  WEBHOOK_EVENTS,
   type DeliveryRow,
 } from '@/server/actions/webhooks';
+import { WEBHOOK_EVENTS } from '@/server/webhooks/events';
 
 const DEFAULT_EVENTS: ReadonlyArray<(typeof WEBHOOK_EVENTS)[number]> = [
   'note.created',

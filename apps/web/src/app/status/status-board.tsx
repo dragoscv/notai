@@ -45,7 +45,7 @@ export function StatusBoard() {
   }, [refresh]);
 
   if (loading && !data) {
-    return <p className="text-muted-foreground text-sm">Loading…</p>;
+    return <p className="text-muted-foreground text-sm">LoadingΓÇª</p>;
   }
   if (error && !data) {
     return (
@@ -110,6 +110,7 @@ export function StatusBoard() {
                   'inline-block size-2.5 rounded-full',
                   p.ok ? 'bg-emerald-500' : 'bg-red-500',
                 ].join(' ')}
+                role="img"
                 aria-label={p.ok ? 'operational' : 'down'}
               />
             </div>
@@ -118,7 +119,7 @@ export function StatusBoard() {
       </ul>
 
       <p className="text-muted-foreground text-xs">
-        Build {data.version} · uptime {Math.round(data.uptimeSec / 60)} min on this instance
+        Build {data.version} ┬╖ uptime {Math.round(data.uptimeSec / 60)} min on this instance
       </p>
     </section>
   );
