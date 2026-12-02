@@ -3,10 +3,10 @@ name: a11y
 on:
   pull_request:
     paths:
-      - 'apps/web/**'
-      - 'packages/ui/**'
-      - 'packages/editor/**'
-      - '.github/workflows/a11y.yml'
+      - "apps/web/**"
+      - "packages/ui/**"
+      - "packages/editor/**"
+      - ".github/workflows/a11y.yml"
   workflow_dispatch:
 
 concurrency:
@@ -21,6 +21,9 @@ jobs:
       AUTH_SECRET: ci-only-not-a-real-secret-${{ github.sha }}
       NEXTAUTH_URL: http://127.0.0.1:15600
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/notai
+      # next build validates the env schema; the a11y job only needs a renderable
+      # build, so skip it the same way the ci workflow's build step does.
+      SKIP_ENV_VALIDATION: '1'
     services:
       postgres:
         image: pgvector/pgvector:pg17
@@ -39,8 +42,8 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'pnpm'
+          node-version: "22"
+          cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @notai/db migrate
         env:
