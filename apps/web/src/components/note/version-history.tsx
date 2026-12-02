@@ -296,7 +296,7 @@ export function VersionHistory({ noteId }: { noteId: string }) {
                   {showDiff
                     ? compareTo
                       ? t('diffHeadingAB', {
-                          a: new Date(selected?.createdAt ?? Date.now()).toLocaleString(),
+                          a: new Date(selected?.createdAt ?? compareTo.createdAt).toLocaleString(),
                           b: new Date(compareTo.createdAt).toLocaleString(),
                         })
                       : t('diffHeading')

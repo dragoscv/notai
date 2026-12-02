@@ -14,6 +14,9 @@ export async function WeeklyReviewCard() {
   const t = await getTranslations('dashboard.weeklyReview');
 
   function relativeDay(d: Date): string {
+    // Server component: rendered once per request, so reading the clock during
+    // render is stable and cannot cause a hydration mismatch.
+    // eslint-disable-next-line react-hooks/purity
     const days = Math.floor((Date.now() - d.getTime()) / (24 * 60 * 60 * 1000));
     if (days <= 0) return t('relativeToday');
     if (days === 1) return t('relativeYesterday');

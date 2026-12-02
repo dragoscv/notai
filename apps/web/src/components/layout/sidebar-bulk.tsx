@@ -31,7 +31,6 @@ interface SidebarSelectionValue {
   enabled: boolean;
   selected: ReadonlySet<string>;
   anchorId: string | null;
-  visibleIds: readonly string[];
   toggle: (id: string) => void;
   selectMany: (ids: string[]) => void;
   selectRange: (toId: string) => void;
@@ -121,7 +120,6 @@ export function SidebarSelectionProvider({ children }: { children: React.ReactNo
       enabled,
       selected,
       anchorId,
-      visibleIds: visibleIdsRef.current,
       toggle,
       selectMany,
       selectRange,
@@ -159,7 +157,6 @@ export function useSidebarSelection(): SidebarSelectionValue {
       enabled: false,
       selected: new Set(),
       anchorId: null,
-      visibleIds: [],
       toggle: () => undefined,
       selectMany: () => undefined,
       selectRange: () => undefined,
