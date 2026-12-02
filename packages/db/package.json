@@ -31,7 +31,7 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "drizzle-kit": "catalog:",
-    "rimraf": "^6.0.1",
+    "rimraf": "^6.1.4",
     "tsx": "catalog:",
     "typescript": "catalog:"
   }
