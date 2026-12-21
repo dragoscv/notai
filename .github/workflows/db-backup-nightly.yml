@@ -49,7 +49,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Detect optional GCS upload
         id: gcs
@@ -117,7 +117,7 @@ jobs:
         run: sha256sum "${{ steps.name.outputs.file }}" | tee "${{ steps.name.outputs.file }}.sha256"
 
       - name: Upload as workflow artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: notai-db-backup-${{ steps.name.outputs.ts }}
           path: |
@@ -135,7 +135,7 @@ jobs:
 
       - name: Upload to GCS
         if: ${{ steps.gcs.outputs.enabled == 'true' }}
-        uses: google-github-actions/upload-cloud-storage@v2
+        uses: google-github-actions/upload-cloud-storage@v3
         with:
           path: ${{ steps.name.outputs.file }}
           destination: ${{ secrets.GCS_BACKUP_BUCKET }}/notai/${{ steps.name.outputs.ymd }}

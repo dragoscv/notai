@@ -27,7 +27,7 @@ jobs:
       bumped: ${{ steps.detect.outputs.bumped }}
       version: ${{ steps.detect.outputs.version }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: detect
@@ -54,7 +54,7 @@ jobs:
     outputs:
       release_id: ${{ steps.release.outputs.id }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - id: release
         uses: softprops/action-gh-release@v3
         with:
@@ -99,7 +99,7 @@ jobs:
       RUST_BACKTRACE: short
       RUSTUP_MAX_RETRIES: '10'
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Install Linux deps (Ubuntu only)
         if: startsWith(matrix.platform.os, 'ubuntu')
@@ -136,7 +136,7 @@ jobs:
           version: '10.13.1'
           run_install: false
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: pnpm
@@ -168,7 +168,7 @@ jobs:
           "
 
       - name: Build + sign Tauri app
-        uses: tauri-apps/tauri-action@v0
+        uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NOTAI_WEB_URL: ${{ vars.WEB_PUBLIC_URL || 'https://notai.ro' }}
@@ -188,7 +188,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # Rewrite the release body with direct download links to each
       # platform's primary asset, computed from the version. The asset
@@ -239,7 +239,7 @@ jobs:
     # back to `${{ needs.detect.outputs.bumped == 'true' }}`.
     if: false
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Check Store credentials
         id: check
@@ -254,7 +254,7 @@ jobs:
 
       - name: Configure Microsoft Store CLI
         if: steps.check.outputs.configured == 'true'
-        uses: microsoft/microsoft-store-apppublisher@v1.1
+        uses: microsoft/microsoft-store-apppublisher@v1.4
 
       - name: Reconfigure store credentials
         if: steps.check.outputs.configured == 'true'
@@ -289,8 +289,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.version == '__msstore_get_metadata__'
     runs-on: windows-2025
     steps:
-      - uses: actions/checkout@v5
-      - uses: microsoft/microsoft-store-apppublisher@v1.1
+      - uses: actions/checkout@v7
+      - uses: microsoft/microsoft-store-apppublisher@v1.4
       - shell: pwsh
         run: |
           msstore reconfigure `
